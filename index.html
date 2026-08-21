@@ -54,6 +54,9 @@ body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-w
 @keyframes envpulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.3);opacity:0}}
 #env-flash{position:fixed;inset:0;z-index:9999;background:#f0f6ff;opacity:0;pointer-events:none}
 
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:url('fondo-cielo.jpg') center top/cover no-repeat;opacity:var(--bg1-op,.5)}
+#bg2{position:fixed;inset:0;z-index:0;pointer-events:none;background:url('fondo-nubes.jpg') center top/cover no-repeat;opacity:var(--bg2-op,0)}
+#bg3{position:fixed;inset:0;z-index:0;pointer-events:none;background:url('fondo-estrellas.jpg') center top/cover no-repeat;opacity:var(--bg3-op,0)}
 #petals{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
 .petal{position:absolute;top:-40px;will-change:transform}
 
@@ -75,7 +78,7 @@ body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-w
 /* HERO */
 #hero{position:relative;height:100vh;height:100dvh;min-height:620px;display:flex;align-items:center;justify-content:center}
 .hero-bg{position:absolute;inset:0;background:url('portada.jpg') center/cover no-repeat;background-color:var(--surface)}
-.hero-veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,46,107,.2) 0%,rgba(13,46,107,.08) 35%,rgba(245,248,255,.55) 72%,var(--bg) 100%)}
+.hero-veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,46,107,.46) 0%,rgba(13,46,107,.40) 35%,rgba(13,46,107,.44) 70%,rgba(140,170,215,.55) 88%,var(--bg) 100%)}
 .hero-deco{position:absolute;inset:16px;pointer-events:none}
 .hero-deco-corner{position:absolute;width:44px;height:44px}
 .hero-deco-corner svg{width:44px;height:44px}
@@ -84,9 +87,9 @@ body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-w
 .hdc-bl{bottom:0;left:0;transform:scaleY(-1)}
 .hdc-br{bottom:0;right:0;transform:scale(-1)}
 .hero-content{position:relative;z-index:2;text-align:center;padding:0 28px}
-.hero-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:11px;letter-spacing:8px;text-transform:uppercase;color:rgba(85,136,204,.9);display:block;margin-bottom:16px}
+.hero-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:11px;letter-spacing:8px;text-transform:uppercase;color:#DCE9FF;display:block;margin-bottom:16px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .hero-bride,.hero-groom{font-family:'Great Vibes',cursive;font-size:clamp(70px,22vw,96px);color:#EEF5FF;line-height:1;display:block;text-shadow:0 2px 24px rgba(13,46,107,.35);filter:drop-shadow(0 1px 3px rgba(0,0,0,.2))}
-.hero-amp{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:36px;color:var(--copper-light);display:block;margin:.1em 0}
+.hero-amp{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:36px;color:#D9E7FF;display:block;margin:.1em 0;text-shadow:0 2px 12px rgba(0,0,0,.5)}
 .hero-date{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;letter-spacing:7px;color:#FFFFFF;margin-top:18px;display:block;text-shadow:0 1px 8px rgba(0,0,0,.55),0 0 24px rgba(0,0,0,.35)}
 
 /* FECHA */
@@ -157,6 +160,9 @@ body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-w
 .fam-and-line{flex:1;height:1px;background:rgba(26,78,159,.15)}
 .fam-and-txt{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:10px;color:var(--accent);letter-spacing:2px}
 .fam-padrinos{background:var(--card);border-radius:18px;padding:26px 22px;border:1px solid rgba(26,78,159,.1);box-shadow:0 4px 24px rgba(13,46,107,.05);position:relative;overflow:hidden;margin-top:16px}
+.fam-corte{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:14px}
+.fam-corte .fam-name{font-size:21px;line-height:1.4}
+@media(max-width:360px){.fam-corte{grid-template-columns:1fr}}
 .fam-padrinos::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--copper),transparent)}
 
 /* UBICACION */
@@ -255,6 +261,8 @@ body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-w
 .gift-option{background:rgba(240,245,255,.04);border:1px solid rgba(85,136,204,.22);border-radius:18px;padding:36px 24px;position:relative;text-align:center}
 .gift-option-label{font-family:'Jost',sans-serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--copper);margin-bottom:12px;display:block}
 .gift-holder{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:rgba(240,245,255,.8);line-height:1.8}
+.btn-copy{margin-top:16px;background:transparent;border:1px solid rgba(85,136,204,.45);color:rgba(240,245,255,.9);font-family:'Jost',sans-serif;font-weight:400;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:11px 22px;border-radius:50px;cursor:pointer;transition:background .3s,border-color .3s}
+.btn-copy:hover{background:rgba(85,136,204,.18);border-color:var(--accent)}
 .copy-toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:2px;padding:10px 24px;border-radius:50px;opacity:0;pointer-events:none;z-index:9999;transition:opacity .3s}
 .copy-toast.show{opacity:1}
 
@@ -325,6 +333,8 @@ body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-w
   <p class="ld-tag" id="ldTag">Mis XV Años · 24 Octubre 2026</p>
 </div>
 
+<div id="bg2" aria-hidden="true"></div>
+<div id="bg3" aria-hidden="true"></div>
 <div id="petals"></div>
 
 <div id="envelope-screen">
@@ -459,20 +469,32 @@ body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-w
     <div class="fam-grid" style="grid-template-columns:1fr;max-width:280px;margin-left:auto;margin-right:auto">
       <div class="fam-card rv">
         <span class="fam-side">Padres de la Festejada</span>
-        <span class="fam-name">Por confirmar</span>
+        <span class="fam-name">Ra&uacute;l Terrazas</span>
         <span class="fam-role">Padre</span>
         <div class="fam-and"><div class="fam-and-line"></div><span class="fam-and-txt">&amp;</span><div class="fam-and-line"></div></div>
-        <span class="fam-name">Por confirmar</span>
+        <span class="fam-name">Lupita Porras</span>
         <span class="fam-role">Madre</span>
       </div>
     </div>
     <div class="fam-padrinos rv" style="text-align:center">
       <span class="fam-side">Padrinos</span>
-      <span class="fam-name">Por confirmar</span>
+      <span class="fam-name">Salvador Olgu&iacute;n</span>
       <span class="fam-role">Padrino</span>
       <div class="fam-and"><div class="fam-and-line"></div><span class="fam-and-txt">&amp;</span><div class="fam-and-line"></div></div>
-      <span class="fam-name">Por confirmar</span>
+      <span class="fam-name">Miriam Garc&iacute;a</span>
       <span class="fam-role">Madrina</span>
+    </div>
+    <div class="fam-padrinos rv" style="text-align:center">
+      <span class="fam-side">Damas y Chambelanes</span>
+      <div class="fam-corte">
+        <span class="fam-name">Eduardo Chica</span>
+        <span class="fam-name">Santiago Vega</span>
+        <span class="fam-name">Sinadine Hdz.</span>
+        <span class="fam-name">&Aacute;ngel Quintanar</span>
+        <span class="fam-name">Brandon Quintanar</span>
+        <span class="fam-name">Miguel Quintanar</span>
+        <span class="fam-name">Alexis Nieves</span>
+      </div>
     </div>
   </section>
 
@@ -487,11 +509,11 @@ body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-w
     </div>
     <div class="loc-panel active" id="panel-religiosa">
       <div class="loc-card rv">
-        <div class="loc-venue-name">Por confirmar</div>
-        <div class="loc-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Misa de XV Años</div>
+        <div class="loc-venue-name">Templo de Nuestra Se&ntilde;ora de Guadalupe</div>
+        <div class="loc-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Misa de XV A&ntilde;os</div>
         <div class="loc-info-row">
           <svg class="loc-info-icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <div class="loc-info-text"><strong>Por confirmar</strong>Querétaro</div>
+          <div class="loc-info-text"><strong>Templo de Ntra. Sra. de Guadalupe</strong>Dirección por confirmar &middot; Querétaro</div>
         </div>
         <div class="loc-info-row">
           <svg class="loc-info-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -501,16 +523,20 @@ body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-w
     </div>
     <div class="loc-panel" id="panel-recepcion">
       <div class="loc-card rv">
-        <div class="loc-venue-name">Por confirmar</div>
-        <div class="loc-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Recepción &amp; Baile</div>
+        <div class="loc-venue-name">Sal&oacute;n de Fiestas El Magueyal</div>
+        <div class="loc-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Recepci&oacute;n &amp; Baile</div>
         <div class="loc-info-row">
           <svg class="loc-info-icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <div class="loc-info-text"><strong>Por confirmar</strong>Querétaro</div>
+          <div class="loc-info-text"><strong>Sal&oacute;n El Magueyal</strong>Quer&eacute;taro</div>
         </div>
         <div class="loc-info-row">
           <svg class="loc-info-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <div class="loc-info-text"><strong>Por confirmar</strong> Recepción · Cena · Baile</div>
+          <div class="loc-info-text"><strong>2:30 PM</strong> Recepci&oacute;n &middot; Comida &middot; Baile</div>
         </div>
+        <a href="https://maps.app.goo.gl/jQm7fFhRhcCtwTfB8" target="_blank" rel="noopener" class="btn-cal" style="margin-top:18px">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          C&oacute;mo Llegar
+        </a>
       </div>
     </div>
     <div class="cal-section rv">
@@ -535,8 +561,8 @@ body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-w
         </div>
         <div class="itin-body">
           <div class="itin-time">1:00 PM</div>
-          <div class="itin-title">Misa de XV Años</div>
-          <div class="itin-desc">Por confirmar</div>
+          <div class="itin-title">Misa de XV A&ntilde;os</div>
+          <div class="itin-desc">Templo de Nuestra Se&ntilde;ora de Guadalupe</div>
         </div>
       </div>
       <div class="itin-card itin-entry">
@@ -545,20 +571,31 @@ body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-w
           <div class="itin-line"></div>
         </div>
         <div class="itin-body">
-          <div class="itin-time">Por confirmar horario</div>
-          <div class="itin-title">Recepción &amp; Bienvenida</div>
-          <div class="itin-desc">Por confirmar</div>
+          <div class="itin-time">2:30 PM</div>
+          <div class="itin-title">Recepci&oacute;n</div>
+          <div class="itin-desc">Sal&oacute;n de Fiestas El Magueyal</div>
         </div>
       </div>
       <div class="itin-card itin-entry">
         <div class="itin-card-left">
-          <div class="itin-node"><svg viewBox="0 0 24 24"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg></div>
+          <div class="itin-node"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
           <div class="itin-line"></div>
         </div>
         <div class="itin-body">
-          <div class="itin-time">Por confirmar horario</div>
-          <div class="itin-title">Cena &amp; Brindis</div>
-          <div class="itin-desc">Menú especial · brindis por Arleth</div>
+          <div class="itin-time">2:30 - 6:00 PM</div>
+          <div class="itin-title">Mariachi Alegr&iacute;a Juvenil</div>
+          <div class="itin-desc">M&uacute;sica en vivo durante la comida</div>
+        </div>
+      </div>
+      <div class="itin-card itin-entry">
+        <div class="itin-card-left">
+          <div class="itin-node"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <div class="itin-line"></div>
+        </div>
+        <div class="itin-body">
+          <div class="itin-time">6:00 - 8:00 PM</div>
+          <div class="itin-title">Banda La Chacona</div>
+          <div class="itin-desc">Contin&uacute;a la fiesta con banda en vivo</div>
         </div>
       </div>
       <div class="itin-card itin-entry">
@@ -567,9 +604,9 @@ body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-w
           <div class="itin-line"></div>
         </div>
         <div class="itin-body">
-          <div class="itin-time">Por confirmar horario</div>
-          <div class="itin-title">Vals &amp; Primer Baile</div>
-          <div class="itin-desc">El momento más romántico de la velada</div>
+          <div class="itin-time">8:00 - 9:30 PM</div>
+          <div class="itin-title">Vals de la Quincea&ntilde;era</div>
+          <div class="itin-desc">El momento m&aacute;s esperado de la noche</div>
         </div>
       </div>
       <div class="itin-card itin-entry">
@@ -577,9 +614,9 @@ body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-w
           <div class="itin-node"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
         </div>
         <div class="itin-body">
-          <div class="itin-time">¡Toda la Noche!</div>
-          <div class="itin-title">¡Fiesta!</div>
-          <div class="itin-desc">Música, baile y celebración sin fin</div>
+          <div class="itin-time">9:30 PM - 12:30 AM</div>
+          <div class="itin-title">Baile con la Sonora Guajiro</div>
+          <div class="itin-desc">M&uacute;sica, baile y celebraci&oacute;n sin fin</div>
         </div>
       </div>
     </div>
@@ -588,8 +625,8 @@ body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-w
   <!-- DRESS CODE -->
   <section id="dresscode" class="sec rv">
     <p class="eyebrow">Código de Vestimenta</p>
-    <h2 class="script-title">Por Confirmar</h2>
-    <p class="section-sub" style="margin-bottom:28px">Pronto compartiremos los detalles</p>
+    <h2 class="script-title">Formal</h2>
+    <p class="section-sub" style="margin-bottom:28px">Te pedimos vestir formal para acompa&ntilde;arme</p>
 
     <div class="dc-cols">
       <div class="dc-col rv" style="padding:28px 16px">
@@ -623,6 +660,13 @@ body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-w
         <div class="dc-col-ttl" style="margin-top:14px">Damas</div>
       </div>
     </div>
+    <div class="dc-swatches rv">
+      <div class="dc-sw"><span class="dc-sw-c" style="background:#000000"></span><span class="dc-sw-n">Negro</span></div>
+      <div class="dc-sw"><span class="dc-sw-c" style="background:#ff0000"></span><span class="dc-sw-n">Rojo</span></div>
+      <div class="dc-sw"><span class="dc-sw-c" style="background:#ba00a4"></span><span class="dc-sw-n">Magenta</span></div>
+    </div>
+    <p class="dc-note rv" style="margin-bottom:18px">Colores sugeridos para tu atuendo</p>
+    <p class="dc-avoid rv">Te pedimos reservar los tonos azules &mdash; azul cielo y azul rey &mdash; para la quincea&ntilde;era y su corte.</p>
     <div class="no-kids rv">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       <span>Con cariño te pedimos que este evento sea sin niños. Agradecemos tu comprensión para disfrutar juntos esta celebración.</span>
@@ -644,19 +688,19 @@ body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-w
     <div class="drop-stage" id="dropStage">
       <div class="drop-photo" id="dropP1">
         <img src="foto1.jpg" alt="Arleth Nicole">
-        <span class="drop-photo-label">Cuando era niña</span>
+        <span class="drop-photo-label">Ilusión</span>
       </div>
       <div class="drop-photo" id="dropP2">
         <img src="foto2.jpg" alt="Arleth Nicole">
-        <span class="drop-photo-label">Creciendo</span>
+        <span class="drop-photo-label">Mi sonrisa</span>
       </div>
       <div class="drop-photo" id="dropP3">
         <img src="foto3.jpg" alt="Arleth Nicole">
-        <span class="drop-photo-label">Mis sueños</span>
+        <span class="drop-photo-label">Mi corona</span>
       </div>
       <div class="drop-photo" id="dropP4">
         <img src="foto4.jpg" alt="Arleth Nicole">
-        <span class="drop-photo-label">Hoy</span>
+        <span class="drop-photo-label">Mi ciudad</span>
       </div>
       <div class="drop-photo" id="dropP5">
         <img src="foto5.jpg" alt="Arleth Nicole">
@@ -671,7 +715,17 @@ body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-w
     <p class="eyebrow rv">Mesa de Regalos</p>
     <h2 class="script-title rv">Un Obsequio</h2>
     <p class="gift-msg rv">Tu presencia es mi regalo más preciado.<br>Si deseas obsequiarme algo,<br>con infinita gratitud lo recibo.</p>
-    <p class="gift-msg rv" style="margin-top:-16px;opacity:.7;font-size:13px">Por confirmar</p>
+    <div class="gift-options rv">
+      <div class="gift-option">
+        <span class="gift-option-label">Transferencia</span>
+        <div class="gift-holder">BBVA<br><strong style="font-family:'Jost',sans-serif;font-style:normal;font-weight:400;font-size:17px;letter-spacing:1.5px;color:#fff">4152 3142 6901 3234</strong><br>Mar&iacute;a Guadalupe Porras</div>
+        <button class="btn-copy" id="btnCopyClabe" type="button">Copiar n&uacute;mero</button>
+      </div>
+      <div class="gift-option">
+        <span class="gift-option-label">Lluvia de Sobres</span>
+        <div class="gift-holder">Tambi&eacute;n habr&aacute; lluvia de sobres el d&iacute;a del evento.</div>
+      </div>
+    </div>
     <div class="gift-icon-wrap rv">
       <svg viewBox="0 0 64 64" width="90" height="90" fill="none" xmlns="http://www.w3.org/2000/svg">
         <!-- caja -->
@@ -747,7 +801,7 @@ body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-w
   <svg class="ic-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
   <svg class="ic-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
 </button>
-<audio id="bgAudio" loop preload="auto"><source src="audio.mp3" type="audio/mpeg"></audio>
+<audio id="bgAudio" loop preload="none"><source src="https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/audio/xv-arleth/cancion.mp3" type="audio/mpeg"></audio>
 <div id="env-flash"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous"></script>
@@ -784,12 +838,14 @@ function initEnvelope(){
 }
 
 (function(){
-  const colors=['#8CB8F0','#C5DAF8','#5588CC','#8CB8F0','#5588CC','#C5DAF8'];
+  const colors=['#C9A227','#E3CE8C','#8CB8F0','#C9A227','#5588CC','#E3CE8C'];
+  const STAR='<path d="M12 1.6l2.9 6.4 6.9.8-5.1 4.7 1.4 6.9L12 17l-6.1 3.4 1.4-6.9L2.2 8.8l6.9-.8z"/>';
+  const SPARK='<path d="M12 1c.9 5.6 4.4 9.1 10 10-5.6.9-9.1 4.4-10 10-.9-5.6-4.4-9.1-10-10 5.6-.9 9.1-4.4 10-10z"/>';
   const wrap=document.getElementById('petals');
   for(let i=0;i<24;i++){
     const p=document.createElement('div'),s=6+Math.random()*9;
     p.className='petal';
-    p.innerHTML=`<svg viewBox="0 0 16 22" width="${s}" height="${s*1.4}" fill="${colors[i%colors.length]}" opacity="${(.07+Math.random()*.13).toFixed(2)}"><path d="M8 21C4 16 1 10 3 4C5-1 11 2 12 7C15 13 11 19 8 21Z"/></svg>`;
+    p.innerHTML=`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="${colors[i%colors.length]}" opacity="${(.10+Math.random()*.16).toFixed(2)}">${i%3===0?SPARK:STAR}</svg>`;
     p.style.cssText=`left:${Math.random()*100}%`;
     wrap.appendChild(p);
     const dur=38+Math.random()*26;
@@ -821,6 +877,7 @@ document.querySelectorAll('.loc-tab').forEach(tab=>{
 });
 
 function showToast(){const t=document.getElementById('copyToast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);}
+(function(){const b=document.getElementById('btnCopyClabe');if(!b)return;b.addEventListener('click',()=>{const n='4152314269013234';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(n).then(showToast).catch(()=>{});}else{const ta=document.createElement('textarea');ta.value=n;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');showToast();}catch(e){}document.body.removeChild(ta);}});})();
 
 (function(){
   const params=new URLSearchParams(location.search);
@@ -862,7 +919,29 @@ function showToast(){const t=document.getElementById('copyToast');t.classList.ad
 })();
 
 
+function initBgSwap(){
+  const BASE=0.5;
+  const set=(a,b,p)=>{
+    document.body.style.setProperty(a,(BASE*(1-p)).toFixed(3));
+    document.body.style.setProperty(b,(BASE*p).toFixed(3));
+  };
+  const cd=document.getElementById('countdown');
+  if(cd){
+    set('--bg1-op','--bg2-op',0);
+    ScrollTrigger.create({trigger:cd,start:'bottom 85%',end:'bottom 20%',scrub:true,
+      onUpdate(self){set('--bg1-op','--bg2-op',self.progress);},
+      onLeave(){set('--bg1-op','--bg2-op',1);},onLeaveBack(){set('--bg1-op','--bg2-op',0);}});
+  }
+  const gal=document.getElementById('galeria');
+  if(gal){
+    ScrollTrigger.create({trigger:gal,start:'bottom 85%',end:'bottom 20%',scrub:true,
+      onUpdate(self){set('--bg2-op','--bg3-op',self.progress);},
+      onLeave(){set('--bg2-op','--bg3-op',1);},onLeaveBack(){set('--bg2-op','--bg3-op',0);}});
+  }
+}
+
 function initAll(){
+  initBgSwap();
   document.querySelectorAll('.rv').forEach(el=>{
     gsap.fromTo(el,{y:38,opacity:0},{y:0,opacity:1,duration:1,ease:'power3.out',
       scrollTrigger:{trigger:el,start:'top 90%',toggleActions:'play none none none'}});
