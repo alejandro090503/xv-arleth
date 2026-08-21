@@ -77,7 +77,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 
 /* HERO */
 #hero{position:relative;height:100vh;height:100dvh;min-height:620px;display:flex;align-items:center;justify-content:center}
-.hero-bg{position:absolute;inset:0;background:url('portada.jpg') center/cover no-repeat;background-color:var(--surface)}
+.hero-bg{position:absolute;inset:0;background:url('portada.jpg?v=3') center/cover no-repeat;background-color:var(--surface)}
 .hero-veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(14,64,88,.48) 0%,rgba(14,64,88,.42) 35%,rgba(14,64,88,.46) 70%,rgba(150,200,225,.55) 88%,var(--bg) 100%)}
 .hero-deco{position:absolute;inset:16px;pointer-events:none}
 .hero-deco-corner{position:absolute;width:44px;height:44px}
@@ -261,8 +261,10 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .dc-subtitle{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--dark);margin-bottom:6px}
 .dc-note{font-family:'Jost',sans-serif;font-weight:300;font-size:13px;color:var(--accent2);letter-spacing:.4px;margin-bottom:28px}
 .dc-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
-.dc-col{background:var(--card);border-radius:16px;padding:22px 16px;box-shadow:0 3px 14px rgba(18,84,111,.04);border:1px solid rgba(46,134,184,.08)}
-.dc-col-ttl{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--dark);margin-bottom:12px;text-align:center}
+.dc-col{background:rgba(255,255,255,.9);border-radius:18px;padding:20px 14px 18px;box-shadow:0 8px 26px -14px rgba(20,84,111,.4);border:1px solid rgba(185,148,71,.4)}
+.dc-fig{display:flex;align-items:flex-end;justify-content:center;height:180px}
+.dc-fig img{max-height:176px;width:auto;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(20,84,111,.22))}
+.dc-col-ttl{font-family:'Cormorant Garamond',serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--dark);margin-top:14px;text-align:center}
 .dc-list{list-style:none}
 .dc-list li{font-family:'Jost',sans-serif;font-weight:300;font-size:12px;color:var(--text);padding:3px 0 3px 14px;position:relative;line-height:1.5}
 .dc-list li::before{content:'·';position:absolute;left:4px;color:var(--copper)}
@@ -302,9 +304,9 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
   border-radius:50%;background:radial-gradient(circle,rgba(227,203,139,.30) 0%,rgba(189,228,247,.22) 45%,transparent 72%);
   filter:blur(6px);animation:wheelHalo 7s ease-in-out infinite;pointer-events:none}
 @keyframes wheelHalo{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}50%{opacity:.95;transform:translate(-50%,-50%) scale(1.08)}}
-.wheel-dust{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:3}
-.wheel-dust span{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFF6DA;
-  box-shadow:0 0 8px 2px rgba(227,203,139,.9),0 0 16px 5px rgba(185,148,71,.35);opacity:0}
+.wheel-dust{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:6;transform-style:flat}
+.wheel-dust span{position:absolute;border-radius:50%;background:#FFF8E4;will-change:transform,opacity;
+  box-shadow:0 0 6px 2px rgba(227,203,139,.85),0 0 14px 4px rgba(185,148,71,.3);opacity:0}
 .wheel-ring{position:absolute;width:100%;height:100%;transform-style:preserve-3d;cursor:grab}
 .wheel-ring.dragging{cursor:grabbing}
 .wheel-card{position:absolute;width:168px;height:240px;left:50%;top:50%;margin-left:-84px;margin-top:-120px;
@@ -763,35 +765,13 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
     <p class="section-sub" style="margin-bottom:28px">Te pedimos vestir formal para acompa&ntilde;arme</p>
 
     <div class="dc-cols">
-      <div class="dc-col rv" style="padding:28px 16px">
-        <div style="display:flex;justify-content:center">
-          <svg viewBox="0 0 64 80" width="70" height="88" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="32" cy="12" r="9" stroke="#B99447" stroke-width="1.6"/>
-            <path d="M22 21L32 27L42 21" stroke="#B99447" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M32 27L30 38L32 43L34 38Z" fill="rgba(185,148,71,.25)" stroke="#2E86B8" stroke-width="1.2"/>
-            <path d="M22 21L14 36L16 58L32 54" stroke="#12546F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M42 21L50 36L48 58L32 54" stroke="#12546F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M22 21L28 32L32 27" fill="rgba(18,84,111,.12)" stroke="#12546F" stroke-width="1.2"/>
-            <path d="M42 21L36 32L32 27" fill="rgba(18,84,111,.12)" stroke="#12546F" stroke-width="1.2"/>
-            <path d="M16 58L18 78M48 58L46 78" stroke="#12546F" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M16 58L32 62L48 58" stroke="#12546F" stroke-width="1.2"/>
-          </svg>
-        </div>
-        <div class="dc-col-ttl" style="margin-top:14px">Caballeros</div>
+      <div class="dc-col rv">
+        <div class="dc-fig"><img src="caballero.png" alt="Caballeros: traje formal" loading="lazy"></div>
+        <div class="dc-col-ttl">Caballeros</div>
       </div>
-      <div class="dc-col rv" style="padding:28px 16px">
-        <div style="display:flex;justify-content:center">
-          <svg viewBox="0 0 64 80" width="70" height="88" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="32" cy="11" r="9" stroke="#B99447" stroke-width="1.6"/>
-            <path d="M23 8 Q26 2 32 3 Q38 2 41 8" stroke="#B99447" stroke-width="1.4" fill="rgba(185,148,71,.15)" stroke-linecap="round"/>
-            <line x1="32" y1="20" x2="32" y2="25" stroke="#B99447" stroke-width="1.2"/>
-            <path d="M23 22Q20 28 20 34L16 58L48 58L44 34Q44 28 41 22Z" fill="rgba(185,148,71,.12)" stroke="#2E86B8" stroke-width="1.4" stroke-linejoin="round"/>
-            <path d="M23 22Q28 30 32 28Q36 30 41 22" stroke="#B99447" stroke-width="1.2" fill="none"/>
-            <path d="M16 58Q12 72 32 76Q52 72 48 58Z" fill="rgba(185,148,71,.18)" stroke="#2E86B8" stroke-width="1.4"/>
-            <line x1="18" y1="42" x2="46" y2="42" stroke="#B99447" stroke-width="1" opacity=".5"/>
-          </svg>
-        </div>
-        <div class="dc-col-ttl" style="margin-top:14px">Damas</div>
+      <div class="dc-col rv">
+        <div class="dc-fig"><img src="dama.png" alt="Damas: vestido largo formal" loading="lazy"></div>
+        <div class="dc-col-ttl">Damas</div>
       </div>
     </div>
     <div class="dc-group rv">
@@ -825,17 +805,16 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
     <h2 class="script-title rv">Mi Historia</h2>
     <p class="section-sub rv">Momentos que me trajeron hasta aquí</p>
     <div class="wheel-scene rv" id="wheel-scene">
-      <div class="wheel-dust" id="wheelDust" aria-hidden="true"></div>
       <div class="wheel-ring" id="wheel-ring">
-          <div class="wheel-card"><img src="foto1.jpg" alt="Arleth Nicole" loading="lazy"></div>
-          <div class="wheel-card"><img src="foto2.jpg" alt="Arleth Nicole" loading="lazy"></div>
-          <div class="wheel-card"><img src="foto3.jpg" alt="Arleth Nicole" loading="lazy"></div>
-          <div class="wheel-card"><img src="foto4.jpg" alt="Arleth Nicole" loading="lazy"></div>
-          <div class="wheel-card"><img src="foto5.jpg" alt="Arleth Nicole" loading="lazy"></div>
-          <div class="wheel-card"><img src="foto1.jpg" alt="Arleth Nicole" loading="lazy"></div>
-          <div class="wheel-card"><img src="foto3.jpg" alt="Arleth Nicole" loading="lazy"></div>
-          <div class="wheel-card"><img src="foto5.jpg" alt="Arleth Nicole" loading="lazy"></div>
+          <div class="wheel-card"><img src="portada.jpg?v=3" alt="Arleth Nicole" loading="lazy"></div>
+          <div class="wheel-card"><img src="foto1.jpg?v=3" alt="Arleth Nicole" loading="lazy"></div>
+          <div class="wheel-card"><img src="foto2.jpg?v=3" alt="Arleth Nicole" loading="lazy"></div>
+          <div class="wheel-card"><img src="foto3.jpg?v=3" alt="Arleth Nicole" loading="lazy"></div>
+          <div class="wheel-card"><img src="foto4.jpg?v=3" alt="Arleth Nicole" loading="lazy"></div>
+          <div class="wheel-card"><img src="foto5.jpg?v=3" alt="Arleth Nicole" loading="lazy"></div>
+          <div class="wheel-card"><img src="foto6.jpg?v=3" alt="Arleth Nicole" loading="lazy"></div>
       </div>
+      <div class="wheel-dust" id="wheelDust" aria-hidden="true"></div>
     </div>
     <span class="drop-hint rv">Arrastra para girar</span>
   </section>
@@ -1160,27 +1139,51 @@ function initWheel(){
   ring.addEventListener('touchend',up);
   (function spin(){if(auto&&!isDrag){rot+=0.12;setRot();}requestAnimationFrame(spin);})();
 
-  // polvo de hada girando alrededor de la rueda
+  /* ── polvo de hada: nube densa en el centro que se alborota al arrastrar ── */
   const dust=document.getElementById('wheelDust');
-  if(dust){
-    for(let i=0;i<16;i++){
-      const sp=document.createElement('span');dust.appendChild(sp);
-      const R=110+Math.random()*95,a=Math.random()*Math.PI*2,dur=5+Math.random()*5;
-      gsap.set(sp,{x:Math.cos(a)*R,y:Math.sin(a)*R*.42,left:'50%',top:'52%'});
-      gsap.to(sp,{
-        keyframes:[{opacity:0,duration:0},{opacity:1,duration:dur*.35},{opacity:0,duration:dur*.5}],
-        repeat:-1,delay:Math.random()*dur,ease:'sine.inOut'
-      });
-      gsap.to(sp,{
-        duration:dur*2,repeat:-1,ease:'none',delay:-Math.random()*dur*2,
-        motionPath:undefined,
-        onUpdate:function(){
-          const t=this.progress()*Math.PI*2+a;
-          gsap.set(sp,{x:Math.cos(t)*R,y:Math.sin(t)*R*.42-((this.progress())*26)});
-        }
-      });
-    }
+  if(!dust)return;
+  const N=window.innerWidth<420?70:95;
+  const parts=[];
+  for(let i=0;i<N;i++){
+    const el=document.createElement('span');
+    const size=2+Math.random()*5;
+    el.style.width=size+'px';el.style.height=size+'px';
+    el.style.left='50%';el.style.top='52%';
+    dust.appendChild(el);
+    parts.push({
+      el,
+      r:14+Math.random()*172,          // radio base (concentrado al centro)
+      a:Math.random()*Math.PI*2,       // ángulo
+      sp:(.0016+Math.random()*.0052)*(Math.random()<.5?-1:1), // velocidad angular
+      fy:.34+Math.random()*.34,        // achatado vertical
+      ph:Math.random()*Math.PI*2,      // fase del parpadeo
+      fl:.5+Math.random()*1.4,         // velocidad del parpadeo
+      dr:0, jx:0, jy:0                 // desorden extra al arrastrar
+    });
   }
+  let heat=0;
+  function dustFrame(t){
+    const speed=Math.abs(isDrag?(lastX-startX)*0.02:vel);
+    heat+=((Math.min(1,speed/9)+(isDrag?.45:0))-heat)*0.09;
+    const boost=1+heat*2.6;
+    for(let i=0;i<parts.length;i++){
+      const q=parts[i];
+      q.a+=q.sp*boost*16;
+      if(heat>.03){
+        q.jx+=(Math.random()-.5)*heat*3.4;
+        q.jy+=(Math.random()-.5)*heat*3.4;
+      }
+      q.jx*=.92;q.jy*=.92;
+      const rr=q.r*(1+heat*.85);
+      const x=Math.cos(q.a)*rr+q.jx;
+      const y=Math.sin(q.a)*rr*q.fy+q.jy;
+      const tw=.35+.65*(0.5+0.5*Math.sin(t*0.001*q.fl+q.ph));
+      q.el.style.transform='translate(-50%,-50%) translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+(1+heat*.7).toFixed(2)+')';
+      q.el.style.opacity=(tw*(.5+heat*.5)).toFixed(2);
+    }
+    requestAnimationFrame(dustFrame);
+  }
+  requestAnimationFrame(dustFrame);
 }
 
 function initEnvRain(){
