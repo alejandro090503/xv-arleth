@@ -77,7 +77,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 
 /* HERO */
 #hero{position:relative;height:100vh;height:100dvh;min-height:620px;display:flex;align-items:center;justify-content:center}
-.hero-bg{position:absolute;inset:0;background:url('portada.jpg?v=4') center/cover no-repeat;background-color:var(--surface)}
+.hero-bg{position:absolute;inset:0;background:url('portada.jpg?v=5') center/cover no-repeat;background-color:var(--surface)}
 .hero-veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(14,64,88,.48) 0%,rgba(14,64,88,.42) 35%,rgba(14,64,88,.46) 70%,rgba(150,200,225,.55) 88%,var(--bg) 100%)}
 .hero-deco{position:absolute;inset:16px;pointer-events:none}
 .hero-deco-corner{position:absolute;width:44px;height:44px}
@@ -86,7 +86,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .hdc-tr{top:0;right:0;transform:scaleX(-1)}
 .hdc-bl{bottom:0;left:0;transform:scaleY(-1)}
 .hdc-br{bottom:0;right:0;transform:scale(-1)}
-.hero-content{position:relative;z-index:2;text-align:center;padding:0 28px}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 28px;transform:translateY(34px)}
 .hero-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:11px;letter-spacing:8px;text-transform:uppercase;color:#DCE9FF;display:block;margin-bottom:16px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .hero-bride,.hero-groom{font-family:'Great Vibes',cursive;font-size:clamp(70px,22vw,96px);color:#EEF5FF;line-height:1;display:block;text-shadow:0 2px 24px rgba(18,84,111,.35);filter:drop-shadow(0 1px 3px rgba(0,0,0,.2))}
 .hero-amp{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:36px;color:#D9E7FF;display:block;margin:.1em 0;text-shadow:0 2px 12px rgba(0,0,0,.5)}
@@ -655,21 +655,25 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
     <h2 class="script-title rv">Ubicación</h2>
     <p class="section-sub rv">Querétaro</p>
     <div class="loc-tabs rv" id="locTabs">
-      <button class="loc-tab active" data-panel="religiosa">Misa</button>
+      <button class="loc-tab active" data-panel="religiosa">Misa de Acci&oacute;n de Gracias</button>
       <button class="loc-tab" data-panel="recepcion">Recepción</button>
     </div>
     <div class="loc-panel active" id="panel-religiosa">
       <div class="loc-card rv">
         <div class="loc-venue-name">Templo de Nuestra Se&ntilde;ora de Guadalupe</div>
-        <div class="loc-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Misa de XV A&ntilde;os</div>
+        <div class="loc-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Misa de Acci&oacute;n de Gracias</div>
         <div class="loc-info-row">
           <svg class="loc-info-icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <div class="loc-info-text"><strong>Templo de Ntra. Sra. de Guadalupe</strong>Dirección por confirmar &middot; Querétaro</div>
+          <div class="loc-info-text"><strong>Templo de Ntra. Sra. de Guadalupe</strong>Calle L&aacute;zaro C&aacute;rdenas, El Blanco, Col&oacute;n, Qro.</div>
         </div>
         <div class="loc-info-row">
           <svg class="loc-info-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <div class="loc-info-text"><strong>1:00 PM</strong> Misa de XV Años</div>
+          <div class="loc-info-text"><strong>1:00 PM</strong> Misa de Acción de Gracias</div>
         </div>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=20.6116695%2C-100.1037292" target="_blank" rel="noopener" class="btn-cal" style="margin-top:18px">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          C&oacute;mo Llegar
+        </a>
       </div>
     </div>
     <div class="loc-panel" id="panel-recepcion">
@@ -692,7 +696,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
     </div>
     <div class="cal-section rv">
       <span class="cal-label">Agenda el día especial</span>
-      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV+A%C3%B1os+Arleth&dates=20261024T180000Z/20261025T040000Z&details=Misa+de+XV+A%C3%B1os+1%3A00+PM&location=Quer%C3%A9taro" target="_blank" rel="noopener" class="btn-cal">
+      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV+A%C3%B1os+Arleth&dates=20261024T180000Z/20261025T040000Z&details=Misa+de+Acci%C3%B3n+de+Gracias+1%3A00+PM&location=Templo+de+Ntra.+Sra.+de+Guadalupe%2C+El+Blanco%2C+Col%C3%B3n%2C+Quer%C3%A9taro" target="_blank" rel="noopener" class="btn-cal">
         <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5C3.89 4 3 4.9 3 6v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v10zM7 11h5v5H7z"/></svg>
         Guardar en Mi Calendario
       </a>
@@ -716,7 +720,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
             <span class="itin-marker" aria-hidden="true"></span>
             <div class="itin-card">
               <div class="itin-time">1:00 PM</div>
-              <div class="itin-name">Misa de XV A&ntilde;os</div>
+              <div class="itin-name">Misa de Acci&oacute;n de Gracias</div>
               <div class="itin-desc">Templo de Nuestra Se&ntilde;ora de Guadalupe</div>
             </div>
           </li>
@@ -787,20 +791,11 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
       </div>
     </div>
     <div class="dc-group rv">
-      <p class="dc-group-ttl">Colores sugeridos</p>
-      <div class="dc-swatches">
-        <span class="dc-sw-c" style="background:#000000"></span>
-        <span class="dc-sw-c" style="background:#ff0000"></span>
-        <span class="dc-sw-c" style="background:#ba00a4"></span>
-      </div>
-    </div>
-    <div class="dc-group rv">
-      <p class="dc-group-ttl">Colores a evitar</p>
+      <p class="dc-group-ttl">Color reservado para la quincea&ntilde;era</p>
       <div class="dc-swatches">
         <span class="dc-sw-c dc-sw-x" style="background:#00bbff"></span>
-        <span class="dc-sw-c dc-sw-x" style="background:#0000ff"></span>
       </div>
-      <p class="dc-avoid">Reservados para la quincea&ntilde;era y su corte</p>
+      <p class="dc-avoid">Te pedimos evitar el azul cielo en tu atuendo</p>
     </div>
   </section>
 
@@ -818,7 +813,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
     <p class="section-sub rv">Momentos que me trajeron hasta aquí</p>
     <div class="wheel-scene rv" id="wheel-scene">
       <div class="wheel-ring" id="wheel-ring">
-          <div class="wheel-card"><img src="portada.jpg?v=4" alt="Arleth Nicole" loading="lazy"></div>
+          <div class="wheel-card"><img src="portada.jpg?v=5" alt="Arleth Nicole" loading="lazy"></div>
           <div class="wheel-card"><img src="foto1.jpg?v=4" alt="Arleth Nicole" loading="lazy"></div>
           <div class="wheel-card"><img src="foto2.jpg?v=4" alt="Arleth Nicole" loading="lazy"></div>
           <div class="wheel-card"><img src="foto3.jpg?v=4" alt="Arleth Nicole" loading="lazy"></div>
